@@ -1,3 +1,4 @@
+## Default Backend (`/anything`)
 For normally deploying a backend application and proxying it through Cloudflare,
 a simple method is designed by using `fetch(request)` within a Cloudflare Worker.
 This method fetches data from the backend by querying the IP defined in Cloudflare DNS.
@@ -22,6 +23,7 @@ where the hostname needs to be rewritten,
 you can achieve this by modifying the target URL dynamically.
 Below is an example demonstrating how to proxy requests to different targets by rewriting the hostname:
 
+## Basic proxy  (`/basic`)
 The entrypoint `/basic` forwards requests to the target.
 In the demonstration, `httpbin.org` serves as the target.
 
