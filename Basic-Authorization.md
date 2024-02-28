@@ -1,6 +1,6 @@
 The Hono official already provided  hard-coded authorization middleware:
 
-## Basic
+## Basic (`/auth_original`, `/auth_original_basic`)
 ```javascript
 import { bearerAuth } from "hono/bearer-auth"
 app.use("/auth_original/*", bearerAuth({ token: "token1" }))
@@ -17,7 +17,7 @@ $ curl http://localhost:8787/auth_original/get -H "Authorization: Bearer token1"
 $ curl http://linnil1:linnil1@localhost:8787/auth_original_basic/get
 ```
 
-## JWT
+## JWT (`/auth_jwt`)
 
 To dynamically generate a token instead of using hard-coded passwords/tokens,
 JSON Web Tokens (JWT) are utilized in this application.
