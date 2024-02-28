@@ -1,5 +1,29 @@
+For normally deploying a backend application and proxying it through Cloudflare,
+a simple method is designed by using `fetch(request)` within a Cloudflare Worker.
+This method fetches data from the backend by querying the IP defined in Cloudflare DNS.
 
-The entrypoint `/basic` forwards requests to the target. In the demonstration, `httpbin.org` serves as the target.
+```javascript
+export default {
+  async fetch(request, env, context) {
+    return await fetch(request);
+  }
+}
+```
+
+The same approach can be applied to Hono as well.
+
+```javascript
+app.all("/anything/*", async c => await fetch(c.req.raw))
+```
+Here, our DNS is set to one of the IP addresses of `httpbin.org`.
+
+If you intend to proxy requests to various targets,
+where the hostname needs to be rewritten,
+you can achieve this by modifying the target URL dynamically.
+Below is an example demonstrating how to proxy requests to different targets by rewriting the hostname:
+
+The entrypoint `/basic` forwards requests to the target.
+In the demonstration, `httpbin.org` serves as the target.
 
 ``` javascript
 import { Hono } from "hono";
